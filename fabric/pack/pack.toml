@@ -1,0 +1,11 @@
+name = "dev"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "090d3a5fa49d1ef26605f5e551946b67488de0a8a0b1db67752198c6fbe8feb4"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "1.21.1"

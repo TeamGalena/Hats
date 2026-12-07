@@ -2,9 +2,6 @@ plugins {
     id("com.possible-triangle.fabric")
 }
 
-val freecam_fabric_version: String by extra
-val cloth_config_fabric_version: String by extra
-
 fabric {
     dependOn(project(":core"))
     dependOn(project(":common"))
@@ -20,16 +17,14 @@ loom {
         for (i in 1..3) {
             register("client-$i") {
                 inherit(client)
-                configName = "Fabric Client $i"
-                runDir("run/$i")
+                displayName = "Fabric Client $i"
+                runDirectory = file("run/$i")
             }
         }
     }
 }
 
 dependencies {
-    if (!env.isCI) {
-        modRuntimeOnly("maven.modrinth:freecam:${freecam_fabric_version}")
-        modRuntimeOnly("maven.modrinth:9s6osm5g:${cloth_config_fabric_version}")
-    }
+    modRuntimeOnly(pack.fabric.modrinth.cloth.config)
+    modRuntimeOnly(pack.fabric.modrinth.freecam)
 }

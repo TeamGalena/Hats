@@ -1,5 +1,3 @@
-val freecam_neoforge_version: String by extra
-
 plugins {
     id("com.possible-triangle.neoforge")
 }
@@ -10,7 +8,5 @@ neoforge {
 }
 
 dependencies {
-    if (!env.isCI) {
-        modRuntimeOnly("maven.modrinth:freecam:${freecam_neoforge_version}")
-    }
+    modRuntimeOnly(pack.neoforge.modrinth.freecam)
 }

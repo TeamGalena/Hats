@@ -1,5 +1,3 @@
-val logback_version: String by extra
-
 plugins {
     kotlin("jvm")
     alias(libs.plugins.ktor)

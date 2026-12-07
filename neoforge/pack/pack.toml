@@ -1,0 +1,11 @@
+name = "dev"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "f457a6d5e64a9744373271a0c371dc61eac046289b5c85afe99703a2fba7e66e"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
