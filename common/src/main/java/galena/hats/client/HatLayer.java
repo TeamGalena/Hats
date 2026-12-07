@@ -25,15 +25,10 @@ public class HatLayer<T extends LivingEntity, M extends EntityModel<T>> extends 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Constants.createId("hat"), "main");
 
     private final HatModel<T> model;
-    private final ModelPart arrow;
-    private final ModelPart plant;
 
     public HatLayer(RenderLayerParent<T, M> parent, ModelPart model) {
         super(parent);
         this.model = new HatModel<>(model);
-
-        this.arrow = model.getChild("arrow");
-        this.plant = model.getChild("plant");
     }
 
     public static LayerDefinition createLayerDefinition() {
