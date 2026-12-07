@@ -29,5 +29,8 @@
   "galena_hats.hat_type.nonbinary": "Nonbinary Pride",
   "galena_hats.hat_type.pan": "Pan Pride",
   "galena_hats.hat_type.metallica": "Metallica",
-  "galena_hats.hat_type.unpleasant_gradient": "Unpleasant Gradient"
+  "galena_hats.hat_type.unpleasant_gradient": "Unpleasant Gradient",
+  "galena_hats.hat_type.pinecone": "Pinecone",
+  "galena_hats.hat_type.elder": "Elder",
+  "galena_hats.hat_type.frozen": "Frozen"
 }

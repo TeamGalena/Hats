@@ -7,7 +7,9 @@ public enum HatPart implements StringRepresentable {
     ARROW,
     PLANT,
     EARS,
-    RIM;
+    RIM,
+    EXTENSION,
+    HANGING;
 
     @Override
     public String getSerializedName() {
