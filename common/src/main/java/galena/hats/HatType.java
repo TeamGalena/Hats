@@ -2,8 +2,10 @@ package galena.hats;
 
 import com.mojang.serialization.Codec;
 import galena.hats.storage.ConfigStorage;
+
 import java.util.*;
 import java.util.function.Predicate;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,6 +40,9 @@ public enum HatType implements StringRepresentable {
     YOUTUBE(hasFlag("youtube")),
     METALLICA(Set.of(HatPart.RIM)),
     UNPLEASANT_GRADIENT(Set.of(HatPart.EARS)),
+    ELDER(adventFlag(1), Set.of(HatPart.HANGING)),
+    PINECONE(adventFlag(2), Set.of(HatPart.RIM, HatPart.EXTENSION)),
+    FROZEN(adventFlag(3), Set.of(HatPart.RIM)),
     ;
 
     private static Predicate<SupporterData> pride() {
@@ -60,12 +65,16 @@ public enum HatType implements StringRepresentable {
         return it -> it.flags().contains(flag);
     }
 
+    private static Predicate<SupporterData> adventFlag(int door) {
+        return hasFlag("advent:" + door).or(isSupporter());
+    }
+
     public static Optional<HatType> of(LivingEntity entity) {
         if (entity instanceof Player player) {
             var config = ConfigStorage.getConfig(player);
             return config
-                .filter(ConfigData::enabled)
-                .map(ConfigData::type);
+                    .filter(ConfigData::enabled)
+                    .map(ConfigData::type);
         }
 
         return Optional.empty();
@@ -74,14 +83,14 @@ public enum HatType implements StringRepresentable {
 
     public static List<HatType> allowed(UUID uuid) {
         return HatsApi.getSupporterData(uuid)
-            .map(HatType::allowed)
-            .orElseGet(Collections::emptyList);
+                .map(HatType::allowed)
+                .orElseGet(Collections::emptyList);
     }
 
     public static List<HatType> allowed(SupporterData data) {
         return Arrays.stream(HatType.values())
-            .filter(it -> it.predicate.test(data))
-            .toList();
+                .filter(it -> it.predicate.test(data))
+                .toList();
     }
 
     public static final Codec<HatType> CODEC = StringRepresentable.fromEnum(HatType::values);
