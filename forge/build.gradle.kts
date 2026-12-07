@@ -1,5 +1,3 @@
-val freecam_forge_version: String by extra
-
 plugins {
     id("com.possible-triangle.forge")
 }
@@ -12,7 +10,5 @@ forge {
 }
 
 dependencies {
-    if (!env.isCI) {
-        modRuntimeOnly("maven.modrinth:freecam:${freecam_forge_version}")
-    }
+    modRuntimeOnly(pack.forge.modrinth.freecam)
 }

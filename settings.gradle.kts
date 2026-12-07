@@ -10,4 +10,15 @@ plugins {
     id("com.possible-triangle.packwiz") version ("1.4.+")
 }
 
-include("core", "common", "fabric", "forge", "stub")
+include("core", "common", "stub")
+loader("forge", "fabric")
+
+fun loader(vararg names: String) =
+    names.forEach {
+        include(it)
+        packwiz {
+            packs.create(it) {
+                from = file("$it/pack")
+            }
+        }
+    }

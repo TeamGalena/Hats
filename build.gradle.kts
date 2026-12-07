@@ -8,8 +8,6 @@ plugins {
 subprojects {
     apply(plugin = "com.possible-triangle.core")
 
-    mod.version = mod.version.get().substringAfter('-')
-
     upload {
         maven {
             name = "hats-${mod.minecraftVersion.get()}-${project.name}"
